@@ -1,0 +1,191 @@
+╔══════════════════════════════════════════════════════════════════╗
+║              DAVE CONTEXT KEEPER - INSTALLATION                  ║
+║              Give ChatGPT Long-Term Memory (v1.0.0)              ║
+╚══════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 1: INSTALL OLLAMA (5 minutes)                              │
+└──────────────────────────────────────────────────────────────────┘
+
+macOS/Linux:
+  curl https://ollama.ai/install.sh | sh
+
+Windows:
+  Download from: https://ollama.ai/download
+
+Verify:
+  ollama --version
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 2: CONFIGURE OLLAMA FOR BROWSER ACCESS (IMPORTANT!)        │
+└──────────────────────────────────────────────────────────────────┘
+
+This step is REQUIRED for the extension to connect to Ollama.
+
+Windows (Command Prompt):
+  setx OLLAMA_ORIGINS "*"
+  
+  Close and reopen terminal, then:
+  ollama serve
+
+macOS/Linux (Terminal):
+  export OLLAMA_ORIGINS="*"
+  ollama serve
+  
+  To make permanent, add to ~/.bashrc or ~/.zshrc:
+  echo 'export OLLAMA_ORIGINS="*"' >> ~/.bashrc
+
+Leave this running in a terminal window.
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 3: START OLLAMA                                            │
+└──────────────────────────────────────────────────────────────────┘
+
+  ollama serve
+
+Leave this running in a terminal window.
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 4: DOWNLOAD MODELS (15-20 minutes)                         │
+└──────────────────────────────────────────────────────────────────┘
+
+In a NEW terminal:
+
+  ollama pull nomic-embed-text
+  (Wait for download: ~274 MB)
+
+  ollama pull llama3
+  (Wait for download: ~4.7 GB)
+
+Verify:
+  ollama list
+
+You should see both models listed.
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 5: LOAD EXTENSION (1 minute)                               │
+└──────────────────────────────────────────────────────────────────┘
+
+1. Open Chrome/Edge
+2. Navigate to: chrome://extensions/
+3. Enable "Developer Mode" (toggle in top-right)
+4. Click "Load unpacked"
+5. Select this folder: context-keeper/
+6. Pin the extension icon to your toolbar
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 6: TEST INSTALLATION                                       │
+└──────────────────────────────────────────────────────────────────┘
+
+1. Go to: https://chat.openai.com
+2. Click the AI Context Vault extension icon
+3. Check that status shows: ● Ollama Connected (green dot)
+4. Have a short conversation with ChatGPT (5+ messages)
+5. Click "💾 Save Current Chat"
+6. Wait for success message
+7. Stats should show: Memories: 1+
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ STEP 7: TEST CONTEXT RESTORE                                    │
+└──────────────────────────────────────────────────────────────────┘
+
+1. Open a NEW chat in ChatGPT
+2. Click the AI Context Vault icon
+3. Enter a query related to your saved chat
+4. Click "🔄 Restore Context"
+5. Context should appear in ChatGPT's input box
+6. Send the message and verify ChatGPT uses the context
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║                         QUICK REFERENCE                           ║
+╚══════════════════════════════════════════════════════════════════╝
+
+Start Ollama:
+  $ ollama serve
+
+Check Ollama Status:
+  $ curl http://localhost:11434/api/tags
+
+List Models:
+  $ ollama list
+
+Extension Logs:
+  F12 → Console (on ChatGPT page)
+  chrome://extensions → AI Context Vault → service worker
+
+Clear All Memory:
+  Click extension icon → "🗑️ Clear All Memory"
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║                         TROUBLESHOOTING                          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+● Red Dot - "Ollama Not Connected"
+  → Make sure `ollama serve` is running
+  → Check: curl http://localhost:11434/api/tags
+
+● "No relevant memories found"
+  → Save more conversations first
+  → Use broader search terms
+
+● Slow Processing
+  → Normal! Each conversation takes 1-2 minutes
+  → Ollama is CPU-intensive
+  → Consider GPU acceleration for speed
+
+● Extension Not Capturing
+  → Reload the ChatGPT tab
+  → Check F12 console for errors
+  → Verify you're on chat.openai.com or chatgpt.com
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║                        SYSTEM REQUIREMENTS                        ║
+╚══════════════════════════════════════════════════════════════════╝
+
+Minimum:
+  • 8 GB RAM
+  • 10 GB free disk space
+  • Modern CPU (Intel i5 or equivalent)
+
+Recommended:
+  • 16 GB RAM
+  • 20 GB free disk space
+  • NVIDIA GPU (for faster processing)
+
+Browsers:
+  • Chrome (Manifest V3)
+  • Edge (Manifest V3)
+  • Brave (Manifest V3)
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║                         DOCUMENTATION                            ║
+╚══════════════════════════════════════════════════════════════════╝
+
+README.md          - Full user guide
+SETUP.md           - Quick setup instructions
+ARCHITECTURE.md    - Technical deep-dive
+PROJECT_SUMMARY.md - Feature overview
+
+
+╔══════════════════════════════════════════════════════════════════╗
+║                        READY TO GO! 🚀                           ║
+╚══════════════════════════════════════════════════════════════════╝
+
+You're all set! AI Context Vault is now installed and ready to give
+ChatGPT long-term memory. Start chatting and let the extension
+automatically build your personal knowledge base.
+
+Questions? Check the README.md for detailed documentation.
+
+Built with 🧠 for AI power users
+Version 1.0.0 | MIT License

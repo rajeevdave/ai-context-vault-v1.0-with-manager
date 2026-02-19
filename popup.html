@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Context Vault</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      width: 350px;
+      min-height: 400px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #333;
+    }
+
+    .container {
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #10b981;
+      color: white;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #059669;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-danger {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #dc2626;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .stat-box {
+      background: #f3f4f6;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 6px;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #e5e7eb;
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .input-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .status {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .status.success {
+      background: #d1fae5;
+      color: #065f46;
+      border: 1px solid #10b981;
+    }
+
+    .status.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #ef4444;
+    }
+
+    .status.info {
+      background: #dbeafe;
+      color: #1e40af;
+      border: 1px solid #3b82f6;
+    }
+
+    .status.show {
+      display: block;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      background: #e0e7ff;
+      color: #4c51bf;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      border: 3px solid #f3f4f6;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 11px;
+      color: white;
+      opacity: 0.8;
+    }
+
+    .ollama-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #f3f4f6;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 15px;
+    }
+
+    .processing-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 15px;
+      color: #92400e;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      flex-shrink: 0;
+    }
+
+    .status-dot.connected {
+      background: #10b981;
+    }
+
+    .status-dot.processing {
+      background: #f59e0b;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1>🔐 AI Context Vault</h1>
+      <p>ChatGPT & Claude Long-Term Memory</p>
+    </div>
+
+    <!-- Ollama Status -->
+    <div class="ollama-status">
+      <div class="status-dot" id="ollamaStatusDot"></div>
+      <span id="ollamaStatusText">Checking Ollama...</span>
+    </div>
+
+    <!-- Processing Status -->
+    <div class="processing-status" id="processingStatus" style="display: none;">
+      <div class="status-dot processing"></div>
+      <div style="flex: 1;">
+        <div style="font-weight: 600; margin-bottom: 4px;">Processing in Background</div>
+        <div style="font-size: 11px; opacity: 0.9;" id="processingText">Saving conversation...</div>
+      </div>
+    </div>
+
+    <!-- Status Messages -->
+    <div class="status" id="statusMessage"></div>
+
+    <!-- Loading Indicator -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p style="margin-top: 10px; color: white;">Processing...</p>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="card" id="statsCard">
+      <div class="section-title">Memory Stats</div>
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-value" id="memoryCount">0</div>
+          <div class="stat-label">Memories</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="topicCount">0</div>
+          <div class="stat-label">Topics</div>
+        </div>
+      </div>
+      <div id="topTags" class="tags"></div>
+    </div>
+
+    <!-- Actions Card -->
+    <div class="card">
+      <div class="section-title">Actions</div>
+      
+      <button class="btn btn-secondary" id="saveBtn">
+        💾 Save Now (Manual)
+      </button>
+
+      <button class="btn btn-secondary" id="manageBtn">
+        📋 Manage Memories
+      </button>
+
+      <div style="font-size: 11px; color: #6b7280; margin-bottom: 15px; padding: 8px; background: #f3f4f6; border-radius: 6px;">
+        💡 <strong>Auto-save enabled:</strong> Works on both ChatGPT and Claude. Conversations automatically processed after every 3 exchanges (6 messages).
+      </div>
+
+      <div class="input-group">
+        <label for="queryInput">Search Query (for context restore)</label>
+        <textarea id="queryInput" placeholder="What would you like to remember? E.g., 'python debugging tips'"></textarea>
+      </div>
+
+      <button class="btn btn-primary" id="restoreBtn">
+        🔄 Restore Context
+      </button>
+
+      <button class="btn btn-danger" id="clearBtn">
+        🗑️ Clear All Memory
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+      AI Context Vault v1.0 | Powered by Ollama
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
