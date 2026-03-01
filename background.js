@@ -32,6 +32,22 @@ let processingStartTime = 0;
 const PROCESSING_TIMEOUT = 5 * 60 * 1000;
 
 /**
+ * Open onboarding on first install
+ */
+chrome.runtime.onInstalled.addListener(async (details) => {
+  if (details.reason === 'install') {
+    console.log('[Background] First install - opening onboarding wizard');
+    
+    // Open onboarding in new tab
+    chrome.tabs.create({
+      url: chrome.runtime.getURL('onboarding.html')
+    });
+  } else if (details.reason === 'update') {
+    console.log('[Background] Updated to version', chrome.runtime.getManifest().version);
+  }
+});
+
+/**
  * Check if processing is stuck and recover
  */
 function checkProcessingTimeout() {

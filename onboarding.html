@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>Welcome to AI Context Vault - Setup Wizard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .wizard-container {
+      max-width: 700px;
+      width: 100%;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    .wizard-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .wizard-header h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .wizard-header p {
+      opacity: 0.9;
+      font-size: 16px;
+    }
+
+    .wizard-content {
+      padding: 40px;
+    }
+
+    .step {
+      display: none;
+    }
+
+    .step.active {
+      display: block;
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-title {
+      font-size: 24px;
+      font-weight: bold;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+
+    .step-description {
+      font-size: 16px;
+      color: #6b7280;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .status-box {
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .status-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      margin-bottom: 8px;
+      background: white;
+      border-radius: 6px;
+    }
+
+    .status-icon {
+      width: 32px;
+      height: 32px;
+      margin-right: 12px;
+      font-size: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .status-text {
+      flex: 1;
+    }
+
+    .status-label {
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 4px;
+    }
+
+    .status-detail {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      transition: width 0.3s;
+      width: 0%;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .download-link {
+      display: inline-block;
+      padding: 12px 24px;
+      background: #10b981;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      margin: 10px 0;
+      transition: all 0.2s;
+    }
+
+    .download-link:hover {
+      background: #059669;
+      transform: translateY(-2px);
+    }
+
+    .platform-buttons {
+      display: flex;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .platform-btn {
+      flex: 1;
+      padding: 16px;
+      background: white;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+
+    .platform-btn:hover {
+      border-color: #667eea;
+      background: #f9fafb;
+    }
+
+    .platform-btn.selected {
+      border-color: #667eea;
+      background: #ede9fe;
+    }
+
+    .platform-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .info-box {
+      background: #dbeafe;
+      border-left: 4px solid #3b82f6;
+      padding: 16px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+
+    .info-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: #1e40af;
+    }
+
+    .warning-box {
+      background: #fef3c7;
+      border-left: 4px solid #f59e0b;
+      padding: 16px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+
+    .success-box {
+      background: #d1fae5;
+      border-left: 4px solid #10b981;
+      padding: 16px;
+      border-radius: 4px;
+      margin: 20px 0;
+      text-align: center;
+    }
+
+    .success-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .mt-20 {
+      margin-top: 20px;
+    }
+
+    .spinner {
+      border: 3px solid #f3f4f6;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      width: 24px;
+      height: 24px;
+      animation: spin 1s linear infinite;
+      margin-left: auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .code-block {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 16px;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      margin: 16px 0;
+      position: relative;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #374151;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .copy-btn:hover {
+      background: #4b5563;
+    }
+
+    .step-counter {
+      text-align: center;
+      color: #6b7280;
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wizard-container">
+    <div class="wizard-header">
+      <h1>🔐 Welcome to AI Context Vault</h1>
+      <p>Let's get you set up with local AI-powered memory</p>
+    </div>
+
+    <div class="wizard-content">
+      <!-- Step 1: Welcome -->
+      <div class="step active" id="step-welcome">
+        <div class="step-counter">Step 1 of 5</div>
+        <div class="step-title">Welcome! 👋</div>
+        <div class="step-description">
+          AI Context Vault gives ChatGPT and Claude long-term memory using <strong>100% local AI</strong>.
+          <br><br>
+          <strong>What makes us different:</strong>
+        </div>
+        <div class="status-box">
+          <div class="status-item">
+            <div class="status-icon">🔒</div>
+            <div class="status-text">
+              <div class="status-label">Complete Privacy</div>
+              <div class="status-detail">All processing happens on YOUR computer</div>
+            </div>
+          </div>
+          <div class="status-item">
+            <div class="status-icon">💰</div>
+            <div class="status-text">
+              <div class="status-label">100% Free</div>
+              <div class="status-detail">No API costs, no subscriptions, forever</div>
+            </div>
+          </div>
+          <div class="status-item">
+            <div class="status-icon">🚀</div>
+            <div class="status-text">
+              <div class="status-label">Automatic</div>
+              <div class="status-detail">Auto-saves conversations, smart search, instant restore</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-box">
+          <strong>Setup Time:</strong> 5-10 minutes (one-time)
+        </div>
+        <button class="btn btn-primary" id="btn-get-started">Get Started →</button>
+      </div>
+
+      <!-- Step 2: Check System -->
+      <div class="step" id="step-check">
+        <div class="step-counter">Step 2 of 5</div>
+        <div class="step-title">Checking Your System...</div>
+        <div class="step-description">
+          We're checking if Ollama (our local AI engine) is already installed.
+        </div>
+        <div class="status-box" id="system-status">
+          <div class="status-item">
+            <div class="status-icon"><div class="spinner"></div></div>
+            <div class="status-text">
+              <div class="status-label">Checking for Ollama...</div>
+              <div class="status-detail">This may take a moment</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Install Ollama -->
+      <div class="step" id="step-install">
+        <div class="step-counter">Step 3 of 5</div>
+        <div class="step-title">Install Ollama</div>
+        <div class="step-description">
+          Ollama is a free, open-source platform that runs AI models locally on your computer.
+        </div>
+        
+        <div class="info-box">
+          <strong>Select your operating system:</strong>
+        </div>
+
+        <div class="platform-buttons">
+          <div class="platform-btn" data-platform="windows">
+            <div class="platform-icon">🪟</div>
+            <div>Windows</div>
+          </div>
+          <div class="platform-btn" data-platform="mac">
+            <div class="platform-icon">🍎</div>
+            <div>macOS</div>
+          </div>
+          <div class="platform-btn" data-platform="linux">
+            <div class="platform-icon">🐧</div>
+            <div>Linux</div>
+          </div>
+        </div>
+
+        <div id="install-instructions" class="hidden">
+          <a href="#" class="download-link" id="download-link" target="_blank">
+            ⬇️ Download Ollama
+          </a>
+          
+          <div class="warning-box">
+            <strong>After downloading:</strong><br>
+            1. Run the installer<br>
+            2. Complete the installation<br>
+            3. Come back here and click "I've installed Ollama"
+          </div>
+
+          <button class="btn btn-primary" id="btn-verify-ollama">
+            I've installed Ollama ✓
+          </button>
+          <button class="btn btn-secondary" id="btn-skip-setup">
+            Skip (I'll install later)
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Configure Ollama -->
+      <div class="step" id="step-configure">
+        <div class="step-counter">Step 4 of 5</div>
+        <div class="step-title">Configure Ollama</div>
+        <div class="step-description">
+          We need to configure Ollama to work with browser extensions (CORS).
+        </div>
+
+        <div class="warning-box">
+          <strong>Important:</strong> Open your terminal/command prompt and run this command:
+        </div>
+
+        <div id="cors-command-windows" class="hidden">
+          <div class="code-block">
+            setx OLLAMA_ORIGINS "*"
+            <button class="copy-btn" data-command='setx OLLAMA_ORIGINS "*"'>Copy</button>
+          </div>
+          <div class="info-box">
+            <strong>Windows users:</strong> After running the command, you MUST restart your terminal and run <code>ollama serve</code>
+          </div>
+        </div>
+
+        <div id="cors-command-unix" class="hidden">
+          <div class="code-block">
+            export OLLAMA_ORIGINS="*"<br>
+            echo 'export OLLAMA_ORIGINS="*"' >> ~/.bashrc
+            <button class="copy-btn" data-command='export OLLAMA_ORIGINS="*"
+echo '"'"'export OLLAMA_ORIGINS="*"'"'"' >> ~/.bashrc'>Copy</button>
+          </div>
+          <div class="info-box">
+            <strong>Mac/Linux users:</strong> After running these commands, start Ollama with <code>ollama serve</code>
+          </div>
+        </div>
+
+        <div class="status-box" id="ollama-status">
+          <div class="status-item">
+            <div class="status-icon"><div class="spinner"></div></div>
+            <div class="status-text">
+              <div class="status-label">Waiting for Ollama...</div>
+              <div class="status-detail">Make sure Ollama is running (ollama serve)</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-secondary" id="btn-recheck-ollama">
+          ↻ Check Again
+        </button>
+      </div>
+
+      <!-- Step 5: Download Models -->
+      <div class="step" id="step-models">
+        <div class="step-counter">Step 5 of 5</div>
+        <div class="step-title">Download AI Models</div>
+        <div class="step-description">
+          We need to download two AI models (~5GB total). This is a one-time download.
+        </div>
+
+        <div class="status-box">
+          <div class="status-item">
+            <div class="status-icon" id="model1-icon">⏳</div>
+            <div class="status-text">
+              <div class="status-label">Llama 3 (4.7 GB)</div>
+              <div class="status-detail" id="model1-status">For text summarization</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="model1-progress"></div>
+              </div>
+            </div>
+          </div>
+          <div class="status-item">
+            <div class="status-icon" id="model2-icon">⏳</div>
+            <div class="status-text">
+              <div class="status-label">nomic-embed-text (274 MB)</div>
+              <div class="status-detail" id="model2-status">For semantic search</div>
+              <div class="progress-bar">
+                <div class="progress-fill" id="model2-progress"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>This will take 5-10 minutes</strong> depending on your internet speed.<br>
+          You can minimize this window, but don't close it.
+        </div>
+
+        <button class="btn btn-primary" id="btn-download-models">
+          Start Download
+        </button>
+      </div>
+
+      <!-- Step 6: Complete -->
+      <div class="step" id="step-complete">
+        <div class="success-box">
+          <div class="success-icon">🎉</div>
+          <div class="step-title">Setup Complete!</div>
+          <div class="step-description">
+            AI Context Vault is ready to use. Your conversations will now be saved and searchable forever.
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Quick Start:</strong><br>
+          1. Go to ChatGPT or Claude<br>
+          2. Have a conversation (6+ messages)<br>
+          3. Extension auto-saves automatically<br>
+          4. Search and restore context anytime!
+        </div>
+
+        <button class="btn btn-primary" id="btn-close-onboarding">
+          Start Using AI Context Vault →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="onboarding.js"></script>
+</body>
+</html>

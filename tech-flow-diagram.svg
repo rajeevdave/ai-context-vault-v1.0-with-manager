@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+  <defs>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#fff;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f9fafb;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="0" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <marker id="arrowhead" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#667eea" />
+    </marker>
+  </defs>
+  
+  <!-- Title -->
+  <text x="600" y="40" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="#fff" text-anchor="middle">
+    🔐 AI Context Vault - Technical Flow
+  </text>
+  <text x="600" y="70" font-family="Arial, sans-serif" font-size="16" fill="#e0e0e0" text-anchor="middle">
+    How Your Conversations Get Long-Term Memory
+  </text>
+  
+  <!-- PHASE 1: CAPTURE -->
+  <text x="100" y="120" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#fff">
+    Phase 1: CAPTURE
+  </text>
+  
+  <!-- ChatGPT Box -->
+  <rect x="50" y="140" width="200" height="100" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="150" y="170" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    💬 ChatGPT / Claude
+  </text>
+  <text x="150" y="195" font-family="Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">
+    User: "What is React?"
+  </text>
+  <text x="150" y="215" font-family="Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">
+    AI: "React is a JavaScript..."
+  </text>
+  
+  <!-- Arrow -->
+  <path d="M 250 190 L 320 190" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="285" y="180" font-family="Arial, sans-serif" font-size="11" fill="#fff">Auto-save</text>
+  <text x="285" y="205" font-family="Arial, sans-serif" font-size="10" fill="#e0e0e0">every 6 msgs</text>
+  
+  <!-- Content Script Box -->
+  <rect x="320" y="140" width="200" height="100" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="420" y="170" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    📝 Content Script
+  </text>
+  <text x="420" y="195" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    • Monitors page
+  </text>
+  <text x="420" y="215" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    • Extracts messages
+  </text>
+  
+  <!-- Arrow down -->
+  <path d="M 420 240 L 420 290" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="435" y="270" font-family="Arial, sans-serif" font-size="11" fill="#fff">Send to</text>
+  <text x="430" y="283" font-family="Arial, sans-serif" font-size="11" fill="#fff">background</text>
+  
+  <!-- PHASE 2: PROCESS -->
+  <text x="100" y="310" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#fff">
+    Phase 2: PROCESS
+  </text>
+  
+  <!-- Background Script Box -->
+  <rect x="50" y="330" width="250" height="140" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="175" y="360" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    ⚙️ Background Worker
+  </text>
+  <text x="175" y="385" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    1. Split into chunks (1000 chars)
+  </text>
+  <text x="175" y="405" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    2. Queue for processing
+  </text>
+  <text x="175" y="425" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    3. Send to Ollama →
+  </text>
+  <rect x="70" y="440" width="210" height="20" rx="5" fill="#fef3c7"/>
+  <text x="175" y="455" font-family="Arial, sans-serif" font-size="10" fill="#92400e" text-anchor="middle">
+    ⏳ Processing chunk 2/5...
+  </text>
+  
+  <!-- Arrow to Ollama -->
+  <path d="M 300 400 L 370 400" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="335" y="390" font-family="Arial, sans-serif" font-size="10" fill="#fff">API call</text>
+  
+  <!-- Ollama Box -->
+  <rect x="370" y="330" width="220" height="140" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="480" y="360" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    🦙 Ollama (Local)
+  </text>
+  <text x="480" y="385" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    Llama3: Summarize
+  </text>
+  <text x="480" y="405" font-family="Arial, sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">
+    "React is a JS library..."
+  </text>
+  <text x="480" y="430" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    nomic-embed-text: Vectorize
+  </text>
+  <text x="480" y="450" font-family="Arial, sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">
+    [0.234, 0.567, ...] (768 dims)
+  </text>
+  
+  <!-- Arrow down from Ollama -->
+  <path d="M 480 470 L 480 520" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="495" y="500" font-family="Arial, sans-serif" font-size="11" fill="#fff">Returns</text>
+  
+  <!-- PHASE 3: STORE -->
+  <text x="100" y="540" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#fff">
+    Phase 3: STORE
+  </text>
+  
+  <!-- Memory Object Box -->
+  <rect x="320" y="560" width="320" height="160" rx="10" fill="#1f2937" filter="url(#shadow)"/>
+  <text x="480" y="590" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#10b981" text-anchor="middle">
+    💾 Memory Object
+  </text>
+  <text x="340" y="615" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    {
+  </text>
+  <text x="350" y="635" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    id: 47,
+  </text>
+  <text x="350" y="655" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    text: "React discussion...",
+  </text>
+  <text x="350" y="675" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    summary: "React is...",
+  </text>
+  <text x="350" y="695" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    embedding: [768 floats],
+  </text>
+  <text x="350" y="715" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    tags: ["react", "javascript"]
+  </text>
+  <text x="340" y="735" font-family="Courier New, monospace" font-size="10" fill="#d1d5db">
+    }
+  </text>
+  
+  <!-- Arrow to IndexedDB -->
+  <path d="M 640 640 L 710 640" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="675" y="630" font-family="Arial, sans-serif" font-size="10" fill="#fff">Save</text>
+  
+  <!-- IndexedDB Box -->
+  <rect x="710" y="560" width="200" height="160" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="810" y="590" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    🗄️ IndexedDB
+  </text>
+  <text x="810" y="615" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    ContextKeeperDB
+  </text>
+  <rect x="730" y="630" width="160" height="25" rx="5" fill="#dbeafe"/>
+  <text x="810" y="647" font-family="Arial, sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">
+    Memory #1: Python
+  </text>
+  <rect x="730" y="660" width="160" height="25" rx="5" fill="#dbeafe"/>
+  <text x="810" y="677" font-family="Arial, sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">
+    Memory #2: React
+  </text>
+  <rect x="730" y="690" width="160" height="25" rx="5" fill="#dbeafe"/>
+  <text x="810" y="707" font-family="Arial, sans-serif" font-size="11" fill="#1e40af" text-anchor="middle">
+    Memory #3: SQL
+  </text>
+  
+  <!-- PHASE 4: RESTORE -->
+  <text x="100" y="760" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#fff">
+    Phase 4: RESTORE
+  </text>
+  
+  <!-- User Search Box -->
+  <rect x="50" y="780" width="200" height="80" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="150" y="810" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    🔍 User Searches
+  </text>
+  <text x="150" y="835" font-family="Arial, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">
+    Query: "react hooks"
+  </text>
+  
+  <!-- Arrow -->
+  <path d="M 250 820 L 320 820" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="285" y="810" font-family="Arial, sans-serif" font-size="10" fill="#fff">Search</text>
+  
+  <!-- Vector Search Box -->
+  <rect x="320" y="780" width="220" height="80" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="430" y="810" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    🎯 Vector Search
+  </text>
+  <text x="430" y="830" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    Cosine similarity
+  </text>
+  <text x="430" y="850" font-family="Arial, sans-serif" font-size="11" fill="#6b7280" text-anchor="middle">
+    + Time decay
+  </text>
+  
+  <!-- Arrow -->
+  <path d="M 540 820 L 610 820" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="575" y="810" font-family="Arial, sans-serif" font-size="10" fill="#fff">Top 5</text>
+  
+  <!-- Results Box -->
+  <rect x="610" y="780" width="220" height="80" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="720" y="810" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    📋 Results
+  </text>
+  <text x="720" y="830" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">
+    Memory #2: React (85%)
+  </text>
+  <text x="720" y="850" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">
+    Memory #7: Hooks (73%)
+  </text>
+  
+  <!-- Arrow -->
+  <path d="M 830 820 L 900 820" stroke="url(#arrowGrad)" stroke-width="3" fill="none" marker-end="url(#arrowhead)"/>
+  <text x="865" y="810" font-family="Arial, sans-serif" font-size="10" fill="#fff">Inject</text>
+  
+  <!-- Inject Box -->
+  <rect x="900" y="780" width="250" height="80" rx="10" fill="url(#cardGrad)" filter="url(#shadow)"/>
+  <text x="1025" y="805" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#667eea" text-anchor="middle">
+    ✨ Context Restored!
+  </text>
+  <text x="1025" y="825" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">
+    [Previous React discussion...]
+  </text>
+  <text x="1025" y="842" font-family="Arial, sans-serif" font-size="10" fill="#6b7280" text-anchor="middle">
+    [Previous hooks explanation...]
+  </text>
+  <text x="1025" y="859" font-family="Arial, sans-serif" font-size="10" fill="#10b981" text-anchor="middle">
+    → Injected into ChatGPT input!
+  </text>
+  
+  <!-- Key Features Box -->
+  <rect x="950" y="120" width="220" height="200" rx="10" fill="rgba(255,255,255,0.95)" filter="url(#shadow)"/>
+  <text x="1060" y="150" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    🎯 Key Features
+  </text>
+  <text x="970" y="180" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ 100% Local
+  </text>
+  <text x="970" y="200" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ Auto-save (6 msgs)
+  </text>
+  <text x="970" y="220" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ AI Summaries
+  </text>
+  <text x="970" y="240" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ Vector Search
+  </text>
+  <text x="970" y="260" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ Multi-platform
+  </text>
+  <text x="970" y="280" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ Forever Storage
+  </text>
+  <text x="970" y="300" font-family="Arial, sans-serif" font-size="12" fill="#374151">
+    ✅ No Cloud Needed
+  </text>
+  
+  <!-- Tech Stack Box -->
+  <rect x="50" y="510" width="220" height="170" rx="10" fill="rgba(255,255,255,0.95)" filter="url(#shadow)"/>
+  <text x="160" y="540" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#667eea" text-anchor="middle">
+    📊 Tech Stack
+  </text>
+  <text x="70" y="565" font-family="Arial, sans-serif" font-size="11" fill="#374151">
+    • Chrome Extension API
+  </text>
+  <text x="70" y="585" font-family="Arial, sans-serif" font-size="11" fill="#374151">
+    • IndexedDB (Storage)
+  </text>
+  <text x="70" y="605" font-family="Arial, sans-serif" font-size="11" fill="#374151">
+    • Ollama (AI Processing)
+  </text>
+  <text x="70" y="625" font-family="Arial, sans-serif" font-size="11" fill="#374151">
+    • Llama 3 (Summaries)
+  </text>
+  <text x="70" y="645" font-family="Arial, sans-serif" font-size="11" fill="#374151">
+    • nomic-embed-text
+  </text>
+  <text x="70" y="665" font-family="Arial, sans-serif" font-size="11" fill="#374151">
+    • Vector.js (Similarity)
+  </text>
+</svg>

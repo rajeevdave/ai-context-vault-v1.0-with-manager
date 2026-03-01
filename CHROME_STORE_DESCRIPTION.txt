@@ -1,0 +1,249 @@
+=== FOR CHROME WEB STORE SUBMISSION ===
+
+SHORT DESCRIPTION (132 chars):
+Local AI memory for ChatGPT & Claude. Requires Ollama (free). Save conversations, restore context - 100% private.
+
+---
+
+DETAILED DESCRIPTION:
+
+⚠️ IMPORTANT: Requires Ollama (Free Desktop Software)
+
+This extension requires Ollama - a free, open-source AI platform that runs locally on your computer.
+
+Why? For 100% local, private AI processing (no cloud APIs, no tracking, complete privacy)
+
+Setup: Download from https://ollama.ai (free, 5-minute setup)
+Models needed: llama3 + nomic-embed-text (~5GB one-time download)
+
+---
+
+🧠 Give ChatGPT & Claude Long-Term Memory
+
+ChatGPT and Claude forget everything when you start a new conversation. AI Context Vault fixes that.
+
+SAVE conversations automatically
+SEARCH your entire history semantically
+RESTORE relevant context into new chats
+BUILD on past discussions across sessions
+
+---
+
+✨ Key Features
+
+🔒 100% LOCAL & PRIVATE
+• All data on YOUR computer (IndexedDB)
+• No cloud storage or external servers
+• No tracking, no analytics, zero data collection
+• Ollama runs locally - complete privacy
+
+🤖 AI-POWERED MEMORY
+• Automatic conversation capture (every 6 messages)
+• AI summarization using Llama 3
+• Vector embeddings for semantic search  
+• Topic extraction and categorization
+
+🔍 SMART CONTEXT RESTORE
+• Search by topic, keyword, or concept
+• Finds relevant past conversations automatically
+• Injects context directly into ChatGPT/Claude
+• AI responds with full historical context
+
+📊 MEMORY DASHBOARD
+• Track total memories saved
+• View popular topics and tags
+• Manage and delete individual memories
+• Stats update in real-time
+
+---
+
+🚀 How It Works
+
+1. SAVE: Extension auto-captures conversations (ChatGPT/Claude)
+2. PROCESS: Ollama creates summaries + embeddings locally
+3. STORE: Everything saved in your browser (IndexedDB)
+4. SEARCH: Find relevant past conversations
+5. RESTORE: Context injected into new chat
+6. REMEMBER: AI now has access to past discussions!
+
+---
+
+💡 Use Cases
+
+FOR LEARNERS:
+• Build personal knowledge base
+• Reference past explanations
+• Continue learning where you left off
+
+FOR DEVELOPERS:
+• Remember debugging solutions
+• Reference code discussions
+• Maintain project context
+
+FOR RESEARCHERS:
+• Connect related topics
+• Build comprehensive understanding
+• Organize learning by theme
+
+FOR WRITERS:
+• Maintain character consistency
+• Reference plot discussions
+• Continue creative work seamlessly
+
+---
+
+🛠️ Technical Requirements
+
+REQUIRED:
+• Ollama (free from https://ollama.ai)
+• Models: llama3 (4.7GB) + nomic-embed-text (274MB)
+• 8GB RAM minimum (16GB recommended)
+• 10GB free disk space
+• Chrome/Edge/Brave browser
+
+PLATFORMS:
+• Windows 10+
+• macOS 11+
+• Linux (Ubuntu, Fedora, etc.)
+
+SETUP TIME:
+• 5 minutes to install Ollama
+• 10 minutes to download models (one-time)
+• 1 minute to configure extension
+
+---
+
+🔐 Privacy & Security
+
+WHAT WE DON'T DO:
+❌ No data sent to external servers
+❌ No cloud storage
+❌ No user tracking or analytics
+❌ No telemetry
+❌ No ads or monetization
+
+WHAT WE DO:
+✅ Store everything locally on your machine
+✅ Use Ollama running on YOUR computer
+✅ Give you complete control of your data
+✅ Allow easy data export/deletion
+✅ Open source - verify our claims
+
+---
+
+📖 Setup Instructions
+
+STEP 1: Install Ollama
+• Download: https://ollama.ai
+• Install and run
+
+STEP 2: Download Models
+• Terminal: ollama pull llama3
+• Terminal: ollama pull nomic-embed-text
+
+STEP 3: Configure CORS
+• Windows: setx OLLAMA_ORIGINS "*"
+• Mac/Linux: export OLLAMA_ORIGINS="*"
+
+STEP 4: Start Ollama
+• Terminal: ollama serve
+• Keep running in background
+
+STEP 5: Install Extension
+• Extension shows "Ollama Connected" ✅
+
+STEP 6: Start Using
+• Chat with ChatGPT/Claude normally
+• Auto-saves every 6 messages
+• Click extension → Search → Restore context
+
+Full documentation included!
+
+---
+
+🎯 Why AI Context Vault?
+
+vs. CHATGPT MEMORY FEATURE:
+✅ Works with free ChatGPT
+✅ Unlimited storage (your computer)
+✅ Complete privacy (data never leaves)
+✅ Advanced vector search
+✅ Works with Claude too
+
+vs. COPY-PASTING CONTEXT:
+✅ Automatic saving (no manual work)
+✅ Smart search (finds relevant context)
+✅ Organized by topic
+✅ Unlimited history
+
+vs. NOTE-TAKING APPS:
+✅ Direct ChatGPT/Claude integration
+✅ Semantic search (meaning, not keywords)
+✅ Automatic context injection
+✅ AI-powered summarization
+
+---
+
+🔄 Version 1.0 Features
+
+✅ Automatic conversation capture
+✅ Manual save button
+✅ AI summarization via Llama 3
+✅ Vector embeddings via nomic-embed-text
+✅ Semantic search with cosine similarity
+✅ Time decay ranking
+✅ Topic extraction
+✅ Memory statistics dashboard
+✅ Memory manager (view/delete)
+✅ Processing status indicator
+✅ Multi-platform (ChatGPT + Claude)
+✅ Complete documentation
+
+---
+
+🆘 Support
+
+DOCUMENTATION:
+• README.md - Full user guide
+• SETUP.md - Quick setup
+• REVIEWER_SETUP.md - For Chrome reviewers
+• CORS_SETUP.md - CORS configuration
+• Comprehensive troubleshooting guides
+
+HAVING ISSUES?
+• Check documentation first
+• All common issues covered
+• Step-by-step troubleshooting
+• GitHub issues for support
+
+---
+
+⚠️ FOR CHROME WEB STORE REVIEWERS
+
+This extension REQUIRES Ollama to function. The "Ollama not connected" message is EXPECTED behavior when Ollama is not installed/running - not a bug.
+
+Setup instructions: See REVIEWER_SETUP.md in package
+
+Similar to: Docker extensions requiring Docker, Git extensions requiring Git, etc.
+
+We're happy to provide setup assistance: [your-contact]
+
+---
+
+📜 License & Credits
+
+MIT License - Free and open source
+
+POWERED BY:
+• Ollama - Local LLM inference
+• Meta Llama 3 - Summarization
+• nomic-embed-text - Embeddings
+• IndexedDB - Local storage
+
+---
+
+Give your AI conversations the memory they deserve!
+
+🔐 100% Local • 🚀 Auto-Save • 🧠 Semantic Search • ♾️ Forever Storage
+
+Install AI Context Vault today and never lose context again!

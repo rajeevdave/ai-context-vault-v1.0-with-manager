@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" style="background: #1e293b;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+    </linearGradient>
+    
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Title -->
+  <rect x="0" y="0" width="1000" height="80" fill="url(#headerGrad)" />
+  <text x="500" y="35" font-family="Arial, sans-serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">
+    🔐 AI Context Vault Architecture
+  </text>
+  <text x="500" y="60" font-family="Arial, sans-serif" font-size="14" fill="rgba(255,255,255,0.9)" text-anchor="middle">
+    Your Conversations → Permanent Memory → Instant Recall
+  </text>
+
+  <!-- Layer 1: User Interface -->
+  <g id="layer1">
+    <rect x="50" y="110" width="900" height="100" rx="10" fill="#334155" stroke="#64748b" stroke-width="2" />
+    <text x="500" y="135" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#f1f5f9" text-anchor="middle">
+      LAYER 1: User Interface
+    </text>
+    
+    <!-- ChatGPT -->
+    <rect x="80" y="150" width="130" height="45" rx="5" fill="#10a37f" />
+    <text x="145" y="177" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">
+      💬 ChatGPT
+    </text>
+    
+    <!-- Claude -->
+    <rect x="230" y="150" width="130" height="45" rx="5" fill="#8b5cf6" />
+    <text x="295" y="177" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">
+      💬 Claude
+    </text>
+    
+    <!-- Popup -->
+    <rect x="610" y="150" width="130" height="45" rx="5" fill="#3b82f6" />
+    <text x="675" y="177" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">
+      🔐 Popup
+    </text>
+    
+    <!-- Manager -->
+    <rect x="760" y="150" width="130" height="45" rx="5" fill="#8b5cf6" />
+    <text x="825" y="177" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="white" text-anchor="middle">
+      📋 Manager
+    </text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 500 210 L 500 240" stroke="#10b981" stroke-width="4" fill="none" />
+  <polygon points="500,245 495,235 505,235" fill="#10b981" />
+
+  <!-- Layer 2: Extension Core -->
+  <g id="layer2">
+    <rect x="50" y="250" width="900" height="130" rx="10" fill="#334155" stroke="#64748b" stroke-width="2" />
+    <text x="500" y="275" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#f1f5f9" text-anchor="middle">
+      LAYER 2: Extension Core
+    </text>
+    
+    <!-- Content Script -->
+    <rect x="80" y="290" width="200" height="75" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="180" y="315" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#10b981" text-anchor="middle">
+      📝 Content Script
+    </text>
+    <text x="180" y="335" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Monitors chat pages
+    </text>
+    <text x="180" y="350" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Captures messages
+    </text>
+    
+    <!-- Background Worker -->
+    <rect x="310" y="290" width="200" height="75" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="410" y="315" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#3b82f6" text-anchor="middle">
+      ⚙️ Background Worker
+    </text>
+    <text x="410" y="335" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Message queue
+    </text>
+    <text x="410" y="350" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Processing logic
+    </text>
+    
+    <!-- Vector Engine -->
+    <rect x="540" y="290" width="200" height="75" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="640" y="315" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#8b5cf6" text-anchor="middle">
+      🔢 Vector Engine
+    </text>
+    <text x="640" y="335" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Similarity search
+    </text>
+    <text x="640" y="350" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Time decay ranking
+    </text>
+    
+    <!-- Context Injector -->
+    <rect x="770" y="290" width="150" height="75" rx="5" fill="#0f172a" stroke="#475569" stroke-width="1" />
+    <text x="845" y="315" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#10b981" text-anchor="middle">
+      💉 Injector
+    </text>
+    <text x="845" y="335" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      • Restores
+    </text>
+    <text x="845" y="350" font-family="Arial, sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">
+      context
+    </text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 500 380 L 500 410" stroke="#10b981" stroke-width="4" fill="none" />
+  <polygon points="500,415 495,405 505,405" fill="#10b981" />
+
+  <!-- Layer 3: AI Processing -->
+  <g id="layer3">
+    <rect x="50" y="420" width="900" height="110" rx="10" fill="#334155" stroke="#64748b" stroke-width="2" />
+    <text x="500" y="445" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#f1f5f9" text-anchor="middle">
+      LAYER 3: AI Processing (Local Ollama)
+    </text>
+    
+    <!-- Llama 3 -->
+    <rect x="160" y="460" width="180" height="55" rx="5" fill="#dc2626" />
+    <text x="250" y="485" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle">
+      🦙 Llama 3
+    </text>
+    <text x="250" y="503" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.9)" text-anchor="middle">
+      Summarization
+    </text>
+    
+    <!-- nomic-embed -->
+    <rect x="410" y="460" width="180" height="55" rx="5" fill="#f59e0b" />
+    <text x="500" y="485" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle">
+      🔤 nomic-embed
+    </text>
+    <text x="500" y="503" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.9)" text-anchor="middle">
+      768D Embeddings
+    </text>
+    
+    <!-- Topic Extractor -->
+    <rect x="660" y="460" width="180" height="55" rx="5" fill="#6366f1" />
+    <text x="750" y="485" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="white" text-anchor="middle">
+      🏷️ Tagger
+    </text>
+    <text x="750" y="503" font-family="Arial, sans-serif" font-size="10" fill="rgba(255,255,255,0.9)" text-anchor="middle">
+      Topic Extraction
+    </text>
+  </g>
+
+  <!-- Arrow -->
+  <path d="M 500 530 L 500 560" stroke="#10b981" stroke-width="4" fill="none" />
+  <polygon points="500,565 495,555 505,555" fill="#10b981" />
+
+  <!-- Layer 4: Storage -->
+  <g id="layer4">
+    <rect x="50" y="570" width="900" height="100" rx="10" fill="#334155" stroke="#64748b" stroke-width="2" />
+    <text x="500" y="595" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#f1f5f9" text-anchor="middle">
+      LAYER 4: Permanent Storage
+    </text>
+    
+    <!-- IndexedDB -->
+    <rect x="275" y="610" width="450" height="45" rx="5" fill="#059669" filter="url(#glow)" />
+    <text x="500" y="640" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="white" text-anchor="middle">
+      🗄️ IndexedDB: ContextKeeperDB ♾️
+    </text>
+  </g>
+
+  <!-- Data flow visualization -->
+  <g id="dataflow">
+    <!-- Left side: Save flow -->
+    <text x="30" y="325" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#10b981" transform="rotate(-90 30 325)">
+      💾 SAVE FLOW
+    </text>
+    
+    <!-- Right side: Restore flow -->
+    <text x="970" y="325" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#3b82f6" transform="rotate(90 970 325)">
+      🔄 RESTORE FLOW
+    </text>
+  </g>
+</svg>

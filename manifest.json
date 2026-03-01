@@ -4,7 +4,6 @@
   "version": "1.0.0",
   "description": "Give ChatGPT & Claude long-term memory by storing, embedding, and reinjecting past conversations - fully automatic!",
   "permissions": [
-    "storage",
     "activeTab"
   ],
   "host_permissions": [
@@ -35,7 +34,7 @@
     }
   },
   "web_accessible_resources": [{
-    "resources": ["manager.html", "manager.js"],
+    "resources": ["manager.html", "manager.js", "onboarding.html", "onboarding.js"],
     "matches": ["<all_urls>"]
   }],
   "icons": {

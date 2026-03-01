@@ -1,0 +1,80 @@
+╔════════════════════════════════════════════════════════════════╗
+║     CHROME WEB STORE REVIEWERS - QUICK START (2 minutes)      ║
+╚════════════════════════════════════════════════════════════════╝
+
+⚠️  ERROR: "ERR_CONNECTION_REFUSED" or "Ollama not connected"?
+    This is a CORS configuration issue. Quick fix below! ↓
+
+═══════════════════════════════════════════════════════════════
+
+STEP 1: Set CORS (30 seconds) - CRITICAL!
+─────────────────────────────────────────
+Windows:     setx OLLAMA_ORIGINS "*"
+Mac/Linux:   export OLLAMA_ORIGINS="*"
+
+THEN: Restart your terminal/command prompt!
+
+═══════════════════════════════════════════════════════════════
+
+STEP 2: Start Ollama (if not already running)
+─────────────────────────────────────────────
+ollama serve
+
+Should see: "Listening on http://localhost:11434"
+
+═══════════════════════════════════════════════════════════════
+
+STEP 3: Test Extension
+──────────────────────
+1. Go to https://chat.openai.com
+2. Click extension icon
+3. Should show: "● Ollama Connected" ✅ (green dot)
+
+═══════════════════════════════════════════════════════════════
+
+WHY THIS IS NEEDED:
+───────────────────
+Chrome blocks localhost connections from extensions (CORS policy).
+OLLAMA_ORIGINS="*" tells Ollama to allow extension requests.
+
+This is standard for browser extensions accessing local services.
+Similar to: Docker extensions need Docker, Git extensions need Git.
+
+═══════════════════════════════════════════════════════════════
+
+FULL DETAILS:
+─────────────
+See CORS_FIX_FOR_REVIEWERS.md for complete troubleshooting guide.
+
+═══════════════════════════════════════════════════════════════
+
+STILL HAVING ISSUES?
+────────────────────
+The ERR_CONNECTION_REFUSED error means CORS is not configured.
+
+1. Verify OLLAMA_ORIGINS is set:
+   Windows: echo %OLLAMA_ORIGINS%
+   Mac/Linux: echo $OLLAMA_ORIGINS
+   
+   Should show: *
+
+2. If not set, restart terminal after setting it
+
+3. Restart ollama serve
+
+4. Extension should connect immediately
+
+═══════════════════════════════════════════════════════════════
+
+✅ EXPECTED RESULT:
+Extension popup shows:
+  ● Ollama Connected (green dot)
+  Memories: 0
+  Topics: 0
+
+After testing (6+ messages):
+  ● Ollama Connected  
+  Memories: 3
+  Topics: 2
+
+═══════════════════════════════════════════════════════════════
